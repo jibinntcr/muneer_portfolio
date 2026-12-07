@@ -134,46 +134,41 @@ button {
   color: #dbe4ff;
 }
 
-.hero-signature-badge {
+.hero-artistic-greeting {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.5rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background: #ffffff;
-  border: 1px solid #d5e0f2;
-  box-shadow: 0 4px 16px rgba(27, 58, 107, 0.08);
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: -0.25rem;
 }
 
-.hero-signature-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 0 4px rgba(27, 58, 107, 0.15);
-  flex-shrink: 0;
-}
-
-.hero-signature-name {
+.hero-greeting-prefix {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: var(--primary);
-  letter-spacing: 0.01em;
-}
-
-.hero-signature-sep {
-  color: #cbd5e1;
-  font-weight: 400;
-}
-
-.hero-signature-role {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
   color: var(--text-body);
   letter-spacing: 0.01em;
+}
+
+.hero-greeting-signature {
+  position: relative;
+  display: inline-block;
+  font-family: 'Great Vibes', 'Playfair Display', cursive;
+  font-weight: 400;
+  font-size: clamp(2.35rem, 4.2vw, 3.35rem);
+  line-height: 1.05;
+  color: var(--primary);
+  padding-right: 0.15rem;
+}
+
+.hero-signature-underline {
+  position: absolute;
+  left: -2%;
+  bottom: -6px;
+  width: 104%;
+  height: 12px;
+  pointer-events: none;
 }
 
 .h1-hero {

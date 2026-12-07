@@ -22,11 +22,26 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-left">
-            <div className="hero-signature-badge">
-              <span className="hero-signature-dot" aria-hidden="true" />
-              <span className="hero-signature-name">{siteData.personal.fullName}</span>
-              <span className="hero-signature-sep" aria-hidden="true">|</span>
-              <span className="hero-signature-role">Entrepreneur &amp; Industry Leader</span>
+            <div className="hero-artistic-greeting">
+              <span className="hero-greeting-prefix">Hello, I&rsquo;m</span>
+              <span className="hero-greeting-signature">
+                {siteData.personal.fullName}
+                <svg
+                  className="hero-signature-underline"
+                  viewBox="0 0 220 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 10.5C58 3.2 142 2.2 217 8.5"
+                    stroke="#1B3A6B"
+                    strokeOpacity="0.45"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </div>
 
             <h1 className="h1-hero">
