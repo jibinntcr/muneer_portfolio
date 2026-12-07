@@ -4,5 +4,7 @@ out/
 .env
 .env.local
 .DS_Store
-data/
+/data/
 Muneer K H/
+.vercel
+.env*
