@@ -22,7 +22,12 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-left">
-            <span className="pill-tag">{siteData.personal.greeting}</span>
+            <div className="hero-signature-badge">
+              <span className="hero-signature-dot" aria-hidden="true" />
+              <span className="hero-signature-name">{siteData.personal.fullName}</span>
+              <span className="hero-signature-sep" aria-hidden="true">|</span>
+              <span className="hero-signature-role">Entrepreneur &amp; Industry Leader</span>
+            </div>
 
             <h1 className="h1-hero">
               Building Businesses.

@@ -134,6 +134,48 @@ button {
   color: #dbe4ff;
 }
 
+.hero-signature-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid #d5e0f2;
+  box-shadow: 0 4px 16px rgba(27, 58, 107, 0.08);
+}
+
+.hero-signature-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px rgba(27, 58, 107, 0.15);
+  flex-shrink: 0;
+}
+
+.hero-signature-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--primary);
+  letter-spacing: 0.01em;
+}
+
+.hero-signature-sep {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.hero-signature-role {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-body);
+  letter-spacing: 0.01em;
+}
+
 .h1-hero {
   font-size: clamp(2.45rem, 4.8vw, 3.85rem);
   font-weight: 800;
