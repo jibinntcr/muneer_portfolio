@@ -12,6 +12,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { siteData } from '@/data/siteData';
+import { GalleryGrid } from '@/components/GalleryGrid';
 
 const EXPERTISE_ICONS = [Factory, TrendingUp, Cpu, Mic];
 
@@ -209,17 +210,7 @@ export default function HomePage() {
                     {v.description}
                   </p>
                   <div style={{ marginTop: 'auto', paddingTop: '0.6rem' }}>
-                    <Link
-                      href={`/ventures#${v.id}`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.4rem',
-                        fontSize: '0.9rem',
-                        fontWeight: 700,
-                        color: 'var(--primary)',
-                      }}
-                    >
+                    <Link href={`/ventures#${v.id}`} className="card-link">
                       {v.ctaLabel} <ArrowRight size={15} />
                     </Link>
                   </div>
@@ -351,26 +342,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid-3">
-            {siteData.media.slice(0, 6).map((item) => (
-              <Link key={item.id} href="/media" className="gallery-card">
-                <div className="gallery-card-img">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    style={{ objectPosition: item.objectPosition }}
-                  />
-                </div>
-                <div style={{ padding: '1.15rem 1.25rem' }}>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '0.25rem' }}>
-                    {item.category} &bull; {item.location}
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>{item.title}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <GalleryGrid items={siteData.media.slice(0, 6)} />
         </div>
       </section>
 

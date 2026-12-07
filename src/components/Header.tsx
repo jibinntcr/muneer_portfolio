@@ -9,13 +9,21 @@ import { siteData } from '@/data/siteData';
 export const Header: React.FC = () => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
         <Link href="/" className="brand-logo">
           <span className="brand-badge">MK</span>
@@ -37,7 +45,7 @@ export const Header: React.FC = () => {
         <Link
           href="/contact"
           className="btn btn-primary header-cta-desktop"
-          style={{ padding: '0.68rem 1.35rem', fontSize: '0.88rem' }}
+          style={{ minHeight: '44px', padding: '0.62rem 1.35rem', fontSize: '0.88rem' }}
         >
           Let&rsquo;s Talk <ArrowRight size={15} />
         </Link>
@@ -45,30 +53,38 @@ export const Header: React.FC = () => {
         <button
           type="button"
           className="mobile-toggle"
-          aria-label="Toggle Menu"
+          aria-label={open ? 'Close Menu' : 'Open Menu'}
+          aria-expanded={open}
           onClick={() => setOpen((p) => !p)}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {open && (
-        <div className="mobile-nav-panel">
-          {siteData.navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`nav-link ${pathname === item.href ? 'active' : ''}`}
-              style={{ paddingBlock: '0.35rem', fontSize: '1.05rem' }}
-            >
-              {item.name}
-            </Link>
-          ))}
-          <Link href="/contact" className="btn btn-primary" style={{ marginTop: '0.5rem' }}>
-            Let&rsquo;s Talk <ArrowRight size={15} />
+      <nav
+        className={`mobile-nav-panel ${open ? 'open' : ''}`}
+        aria-label="Mobile Navigation"
+        aria-hidden={!open}
+      >
+        {siteData.navigation.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`mobile-nav-link ${pathname === item.href ? 'active' : ''}`}
+            tabIndex={open ? 0 : -1}
+          >
+            {item.name}
           </Link>
-        </div>
-      )}
+        ))}
+        <Link
+          href="/contact"
+          className="btn btn-primary"
+          style={{ marginTop: '0.65rem', width: '100%' }}
+          tabIndex={open ? 0 : -1}
+        >
+          Let&rsquo;s Talk <ArrowRight size={15} />
+        </Link>
+      </nav>
     </header>
   );
 };

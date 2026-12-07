@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { ScrollRevealInit } from '@/components/ScrollRevealInit';
 
 export const metadata: Metadata = {
   title: 'Muneer KH | Manufacturing, Technology & Speaking',
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Header />
+        <ScrollRevealInit />
         {children}
         <Footer />
       </body>
