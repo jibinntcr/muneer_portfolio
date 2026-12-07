@@ -23,29 +23,17 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-left">
-            <div className="hero-artistic-greeting">
-              <span className="hero-greeting-prefix">Hello, I&rsquo;m</span>
-              <span className="hero-greeting-signature">
-                {siteData.personal.fullName}
-                <svg
-                  className="hero-signature-underline"
-                  viewBox="0 0 220 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 10.5C58 3.2 142 2.2 217 8.5"
-                    stroke="#1B3A6B"
-                    strokeOpacity="0.45"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                </svg>
+            <div className="hero-greeting-pill">
+              <span className="hero-greeting-dot" aria-hidden="true" />
+              <span className="hero-greeting-text">
+                Hello, I&rsquo;m <span className="hero-greeting-name">{siteData.personal.fullName}</span>
               </span>
             </div>
 
-            <h1 className="h1-hero">{siteData.personal.heroHeading}</h1>
+            <h1 className="h1-hero">
+              Entrepreneur and business leader in{' '}
+              <span style={{ color: 'var(--primary)' }}>manufacturing and technology</span>
+            </h1>
 
             <p className="text-lead" style={{ maxWidth: '54ch' }}>
               {siteData.personal.heroDescription}
@@ -90,6 +78,8 @@ export default function HomePage() {
           </div>
 
           <div className="hero-right">
+            <div className="hero-dots-accent" aria-hidden="true" />
+            <div className="hero-backdrop-accent" aria-hidden="true" />
             <div className="hero-photo-card">
               <img src={siteData.personal.heroPortrait} alt="Muneer KH" />
             </div>
@@ -97,11 +87,11 @@ export default function HomePage() {
             <div className="hero-float-chip chip-bottom-left">
               <div
                 style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '10px',
-                  background: 'var(--primary-soft)',
-                  color: 'var(--primary)',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '11px',
+                  background: 'var(--primary)',
+                  color: '#ffffff',
                   display: 'grid',
                   placeItems: 'center',
                   flexShrink: 0,
