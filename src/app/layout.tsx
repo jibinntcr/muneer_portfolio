@@ -4,9 +4,9 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Muneer KH — Entrepreneur, Business Builder & Industry Advocate',
+  title: 'Muneer KH | Manufacturing, Technology & Speaking',
   description:
-    'Personal portfolio of Muneer KH — Managing Director at NEOM Panels, CFO at Infinio Technology Solutions, Director at DAOZ AI Labs, and Founder of Flexon Sports Foundation.',
+    'Explore Muneer KH’s work across engineered wood manufacturing, technology, applied AI, and youth sports, and enquire about speaking or workshops.',
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',

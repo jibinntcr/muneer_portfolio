@@ -1,19 +1,26 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { siteData } from '@/data/siteData';
+
+export const metadata: Metadata = {
+  title: 'Ventures & Leadership | Muneer KH',
+  description:
+    'NEOM Panels, Infinio Technology Solutions, DAOZ AI Labs, and Flexon Sports Foundation — Muneer KH’s roles across manufacturing, technology services, applied AI, and youth sports.',
+};
 
 export default function VenturesPage() {
   return (
     <main>
       <section className="page-banner">
         <div className="container">
-          <div style={{ maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
-            <span className="pill-tag">Ventures Portfolio</span>
-            <h1 className="h1-hero">Companies &amp; Initiatives</h1>
+          <div style={{ maxWidth: '780px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+            <span className="pill-tag">Portfolio</span>
+            <h1 className="h1-hero">Ventures &amp; Leadership</h1>
             <p className="text-lead">
-              A focused portfolio spanning engineered wood manufacturing, enterprise software,
-              artificial intelligence, and youth sports development.
+              The companies and initiatives I work with span engineered wood manufacturing,
+              technology services, applied AI, and youth sports.
             </p>
           </div>
         </div>
@@ -26,75 +33,55 @@ export default function VenturesPage() {
           className={`section ${idx % 2 === 0 ? 'bg-white' : 'bg-soft'}`}
         >
           <div className="container">
-            <div className="grid-2" style={{ alignItems: 'start', gap: '3rem' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <div className="photo-rounded" style={{ aspectRatio: '16 / 11' }}>
-                  <img
-                    src={v.image}
-                    alt={v.imageAlt}
-                    style={{ objectPosition: v.objectPosition }}
-                  />
-                </div>
-                <div className="card" style={{ padding: '1.25rem 1.5rem' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', fontSize: '0.88rem' }}>
-                    <div>
-                      <div style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Role</div>
-                      <div style={{ fontWeight: 700, marginTop: '0.2rem' }}>{v.role}</div>
-                    </div>
-                    <div>
-                      <div style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Sector</div>
-                      <div style={{ fontWeight: 700, marginTop: '0.2rem' }}>{v.shortSector}</div>
-                    </div>
-                    <div style={{ gridColumn: 'span 2' }}>
-                      <div style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Legal Entity</div>
-                      <div style={{ fontWeight: 700, marginTop: '0.2rem' }}>{v.legalName}</div>
-                    </div>
-                  </div>
-                </div>
+            <div className="grid-2" style={{ alignItems: 'center', gap: '3rem' }}>
+              <div className="photo-rounded" style={{ aspectRatio: '16 / 11' }}>
+                <img
+                  src={v.image}
+                  alt={v.imageAlt}
+                  style={{ objectPosition: v.objectPosition }}
+                />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <span className="pill-tag" style={{ alignSelf: 'flex-start' }}>
-                  {v.sector}
-                </span>
-                <h2 className="h2-section">{v.name}</h2>
-                <p className="text-lead">{v.description}</p>
-
-                <div className="grid-2" style={{ gap: '1rem' }}>
-                  <div className="card" style={{ padding: '1.35rem' }}>
-                    <h3 style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '0.45rem' }}>
-                      Vision
-                    </h3>
-                    <p className="text-body" style={{ fontSize: '0.9rem' }}>{v.vision}</p>
-                  </div>
-                  <div className="card" style={{ padding: '1.35rem' }}>
-                    <h3 style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '0.45rem' }}>
-                      Mission
-                    </h3>
-                    <p className="text-body" style={{ fontSize: '0.9rem' }}>{v.mission}</p>
-                  </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
+                  <span className="pill-tag">{v.role}</span>
+                  <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                    {v.sector}
+                  </span>
                 </div>
 
-                <div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-                    Key Focus Areas
+                <h2 className="h2-section">{v.name}</h2>
+
+                <p className="text-lead">{v.description}</p>
+
+                <div
+                  className="card"
+                  style={{
+                    padding: '1.35rem 1.5rem',
+                    background: idx % 2 === 0 ? 'var(--bg-soft)' : '#ffffff',
+                  }}
+                >
+                  <h3 style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '0.75rem' }}>
+                    Areas of Focus
                   </h3>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                    {v.focusPoints.map((pt) => (
-                      <div key={pt} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}>
-                        <CheckCircle2 size={17} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '4px' }} />
-                        <span className="text-body" style={{ fontSize: '0.94rem' }}>{pt}</span>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                    {v.areasOfFocus.map((item) => (
+                      <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                        <CheckCircle2 size={17} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                        <span className="text-body" style={{ fontSize: '0.95rem', fontWeight: 500 }}>
+                          {item}
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div style={{ marginTop: '0.5rem' }}>
+                <div style={{ marginTop: '0.35rem' }}>
                   <Link
-                    href={`/contact?subject=${encodeURIComponent(`Inquiry regarding ${v.name}`)}`}
+                    href={`/contact?type=Business%20Partnership&subject=${encodeURIComponent(`Enquiry regarding ${v.name}`)}`}
                     className="btn btn-primary"
                   >
-                    Inquire About {v.name} <ArrowRight size={15} />
+                    Enquire About {v.name} <ArrowRight size={15} />
                   </Link>
                 </div>
               </div>

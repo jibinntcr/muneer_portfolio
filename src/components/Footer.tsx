@@ -59,12 +59,12 @@ export const Footer: React.FC = () => {
                   {siteData.personal.fullName}
                 </div>
                 <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
-                  Entrepreneur &amp; Business Builder
+                  Manufacturing, Technology &amp; Speaking
                 </div>
               </div>
             </div>
-            <p style={{ fontSize: '0.9rem', color: '#cbd5e1', maxWidth: '34ch', lineHeight: 1.65 }}>
-              {siteData.personal.bioShort}
+            <p style={{ fontSize: '0.9rem', color: '#cbd5e1', maxWidth: '38ch', lineHeight: 1.65 }}>
+              {siteData.personal.footerBio}
             </p>
           </div>
 
@@ -76,11 +76,6 @@ export const Footer: React.FC = () => {
                   <Link href={item.href}>{item.name}</Link>
                 </li>
               ))}
-              <li>
-                <Link href="/admin" style={{ color: '#93c5fd' }}>
-                  Inquiries Inbox
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -106,7 +101,7 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="footer-title">Stay Updated</h4>
             <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginBottom: '0.9rem' }}>
-              Get occasional updates on business, AI for MSMEs, and speaking events.
+              Occasional updates on business, practical AI, and upcoming speaking engagements.
             </p>
             <form onSubmit={handleSubscribe} style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               <input

@@ -32,11 +32,11 @@ export default function MediaPage() {
       <section className="page-banner">
         <div className="container">
           <div style={{ maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
-            <span className="pill-tag">Photo Gallery</span>
-            <h1 className="h1-hero">Moments &amp; Engagements</h1>
+            <span className="pill-tag">Gallery</span>
+            <h1 className="h1-hero">Events &amp; Engagements</h1>
             <p className="text-lead">
-              Real highlights from MSME AI clinics, SBI sessions, KSUM, BNI chapter meetings,
-              Infinio Technology Solutions, and GITEX GLOBAL Dubai.
+              Photos from speaking engagements, business events, and industry meetings in India and
+              the UAE.
             </p>
           </div>
         </div>

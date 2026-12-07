@@ -1,17 +1,24 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 
-export default function ThoughtLeadershipPage() {
+export const metadata: Metadata = {
+  title: 'Speaking & Workshops | Muneer KH',
+  description:
+    'Talks and workshops for business owners, founders, and corporate teams on practical AI for MSMEs, digital presence and customer journeys, and growing a manufacturing business.',
+};
+
+export default function SpeakingPage() {
   return (
     <main>
       <section className="page-banner">
         <div className="container">
-          <div style={{ maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
-            <span className="pill-tag">Speaking &amp; Workshops</span>
-            <h1 className="h1-hero">Thought Leadership</h1>
-            <p className="text-lead">{siteData.thoughtLeadership.intro}</p>
+          <div style={{ maxWidth: '780px', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
+            <span className="pill-tag">Speaking</span>
+            <h1 className="h1-hero">Speaking &amp; Workshops</h1>
+            <p className="text-lead">{siteData.speaking.pageIntro}</p>
           </div>
         </div>
       </section>
@@ -20,23 +27,28 @@ export default function ThoughtLeadershipPage() {
         <div className="container">
           <div className="section-head">
             <span className="pill-tag">Topics</span>
-            <h2 className="h2-section">Key Speaking Topics</h2>
-            <p className="text-body">
-              Actionable sessions tailored for business owners, MSMEs, corporate teams, and students.
-            </p>
+            <h2 className="h2-section">Speaking Topics</h2>
           </div>
 
-          <div className="grid-2">
-            {siteData.thoughtLeadership.topics.map((topic, idx) => (
-              <div key={topic.title} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary)' }}>
-                  0{idx + 1}
-                </span>
-                <h3 className="h3-card">{topic.title}</h3>
-                <p className="text-body" style={{ fontSize: '0.93rem' }}>{topic.desc}</p>
-                <div style={{ marginTop: 'auto', paddingTop: '0.5rem' }}>
+          <div className="grid-3">
+            {siteData.speaking.topics.map((topic) => (
+              <div
+                key={topic.title}
+                className="card"
+                style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+              >
+                <h3 className="h3-card" style={{ fontSize: '1.32rem' }}>
+                  {topic.title}
+                </h3>
+                <p style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--primary)' }}>
+                  {topic.audience}
+                </p>
+                <p className="text-body" style={{ fontSize: '0.94rem' }}>
+                  {topic.description}
+                </p>
+                <div style={{ marginTop: 'auto', paddingTop: '0.6rem' }}>
                   <Link
-                    href={`/contact?type=Keynote%20Speaking&subject=${encodeURIComponent(`Speaking Request: ${topic.title}`)}`}
+                    href={`/contact?type=Keynote%20Speaking&subject=${encodeURIComponent(`Speaking Enquiry: ${topic.title}`)}`}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -46,7 +58,7 @@ export default function ThoughtLeadershipPage() {
                       color: 'var(--primary)',
                     }}
                   >
-                    Request This Topic <ArrowRight size={14} />
+                    Enquire About This Topic <ArrowRight size={14} />
                   </Link>
                 </div>
               </div>
@@ -57,57 +69,39 @@ export default function ThoughtLeadershipPage() {
 
       <section className="section bg-soft">
         <div className="container">
-          <div className="grid-2" style={{ alignItems: 'center', gap: '3rem' }}>
-            <div>
-              <span className="pill-tag" style={{ marginBottom: '0.85rem' }}>Audiences</span>
-              <h2 className="h2-section" style={{ marginBottom: '1rem' }}>Who These Sessions Serve</h2>
-              <p className="text-body" style={{ marginBottom: '1.5rem' }}>
-                Sessions are tailored to resonate with both grassroots MSME founders and corporate
-                leadership teams.
-              </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {siteData.thoughtLeadership.audiences.map((aud) => (
-                  <div key={aud} style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', fontWeight: 600 }}>
-                    <CheckCircle2 size={18} style={{ color: 'var(--primary)' }} />
-                    <span>{aud}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="photo-rounded" style={{ aspectRatio: '4 / 3.4' }}>
-              <img
-                src={siteData.personal.speakingPhoto}
-                alt="Muneer KH speaking at MSME Clinic"
-                style={{ objectPosition: '58% 22%' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section bg-white">
-        <div className="container">
           <div className="section-head">
-            <span className="pill-tag">Delivery</span>
-            <h2 className="h2-section">Engagement Formats</h2>
+            <span className="pill-tag">Recent Sessions</span>
+            <h2 className="h2-section">Past Engagements</h2>
           </div>
 
-          <div className="grid-3">
-            {siteData.thoughtLeadership.formats.map((f) => (
-              <div key={f.title} className="card">
-                <h3 className="h3-card" style={{ marginBottom: '0.45rem' }}>{f.title}</h3>
-                <p className="text-body" style={{ fontSize: '0.92rem' }}>{f.desc}</p>
+          <div className="grid-2">
+            {siteData.speaking.pastEngagements.map((eng) => (
+              <div key={eng.id} className="venture-card">
+                <div className="venture-card-img">
+                  <img
+                    src={eng.image}
+                    alt={eng.imageAlt}
+                    style={{ objectPosition: eng.objectPosition }}
+                  />
+                </div>
+                <div className="venture-card-body">
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--primary)' }}>
+                    {eng.organiser}
+                  </div>
+                  <h3 className="h3-card" style={{ fontSize: '1.35rem' }}>
+                    {eng.title}
+                  </h3>
+                  <p className="text-body" style={{ fontSize: '0.94rem' }}>
+                    {eng.summary}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
 
           <div style={{ marginTop: '2.5rem' }}>
-            <Link
-              href="/contact?type=Keynote%20Speaking&subject=Keynote%20Speaking%20Invitation"
-              className="btn btn-primary"
-            >
-              Invite Muneer to Speak <ArrowRight size={16} />
+            <Link href="/contact?type=Keynote%20Speaking" className="btn btn-primary">
+              Invite Me to Speak <ArrowRight size={16} />
             </Link>
           </div>
         </div>

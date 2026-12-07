@@ -9,16 +9,16 @@ import {
   Mail,
   MessageCircle,
   Mic,
-  Users,
+  TrendingUp,
 } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 
-const PILLAR_ICONS = [Briefcase, Factory, Cpu, Users];
+const EXPERTISE_ICONS = [Factory, TrendingUp, Cpu, Mic];
 
 export default function HomePage() {
   return (
     <main>
-      {/* 1. CLEAN FLIXTA SPLIT HERO */}
+      {/* 1. HERO */}
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-left">
@@ -44,22 +44,18 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="h1-hero">
-              Building Businesses.
-              <br />
-              <span style={{ color: 'var(--primary)' }}>Empowering Industries.</span>
-            </h1>
+            <h1 className="h1-hero">{siteData.personal.heroHeading}</h1>
 
-            <p className="text-lead" style={{ maxWidth: '52ch' }}>
-              {siteData.personal.heroIntro}
+            <p className="text-lead" style={{ maxWidth: '54ch' }}>
+              {siteData.personal.heroDescription}
             </p>
 
             <div className="btn-group">
               <Link href="/ventures" className="btn btn-primary">
-                Explore Ventures <ArrowRight size={16} />
+                Explore My Ventures <ArrowRight size={16} />
               </Link>
-              <Link href="/contact" className="btn btn-outline">
-                Contact Me
+              <Link href="/contact?type=Keynote%20Speaking" className="btn btn-outline">
+                Invite Me to Speak
               </Link>
             </div>
 
@@ -103,18 +99,21 @@ export default function HomePage() {
                   width: '38px',
                   height: '38px',
                   borderRadius: '10px',
-                  background: '#ecfdf5',
-                  color: '#059669',
+                  background: 'var(--primary-soft)',
+                  color: 'var(--primary)',
                   display: 'grid',
                   placeItems: 'center',
+                  flexShrink: 0,
                 }}
               >
                 <Briefcase size={18} />
               </div>
               <div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>Managing Director</div>
-                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                  NEOM Panels &bull; CFO, Infinio
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, lineHeight: 1.3 }}>
+                  Managing Director, NEOM Panels
+                </div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.35, marginTop: '2px' }}>
+                  Chief Financial Officer, Infinio Technology Solutions
                 </div>
               </div>
             </div>
@@ -122,7 +121,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. SIMPLE ECOSYSTEM STRIP */}
+      {/* 2. ECOSYSTEM STRIP */}
       <section className="trust-strip">
         <div className="container trust-strip-row">
           {siteData.trustBadges.map((item) => (
@@ -133,49 +132,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. ABOUT ME SECTION */}
+      {/* 3. ABOUT PREVIEW */}
       <section className="section bg-white">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center', gap: 'clamp(2rem, 5vw, 4.25rem)' }}>
             <div className="photo-rounded" style={{ aspectRatio: '4 / 4.2' }}>
               <img
                 src={siteData.personal.aboutPhoto}
-                alt="Muneer KH speaking at Super SBI 2.0"
+                alt="Muneer KH presenting at the Super SBI 2.0 Engagement Programme"
                 style={{ objectPosition: 'center 20%' }}
               />
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
               <span className="pill-tag" style={{ alignSelf: 'flex-start' }}>
-                About Me
+                About
               </span>
-              <h2 className="h2-section">
-                Connecting Industrial Strength with Modern Technology
-              </h2>
+              <h2 className="h2-section">About Muneer</h2>
               <p className="text-body">
-                Muneer KH is a hands-on entrepreneur and executive leader focused on building
-                resilient, high-trust organisations across traditional industry and emerging
-                technology.
-              </p>
-              <p className="text-body">
-                As Managing Director of NEOM Panels, CFO of Infinio Technology Solutions, and
-                Director at DAOZ AI Labs, he bridges manufacturing discipline, financial clarity,
-                and applied AI—while empowering MSMEs, corporate teams, and youth athletics across
-                India and the UAE.
+                My work spans the factory floor, financial planning, and workshops with business
+                owners. At NEOM Panels, I work across manufacturing, product quality, and dealer
+                relationships. At Infinio, I bring a finance perspective to the decisions that come
+                with growing a technology company. I also founded Flexon Sports Foundation to create
+                more opportunities for young people to participate in sport.
               </p>
 
-              <div className="stats-row" style={{ marginTop: '0.4rem' }}>
-                {siteData.stats.map((st) => (
-                  <div key={st.label} className="stat-box">
-                    <div className="stat-val">{st.value}</div>
-                    <div className="stat-lbl">{st.label}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ marginTop: '0.6rem' }}>
+              <div style={{ marginTop: '0.5rem' }}>
                 <Link href="/about" className="btn btn-primary">
-                  Read Full Story <ArrowRight size={16} />
+                  More About Me <ArrowRight size={16} />
                 </Link>
               </div>
             </div>
@@ -183,58 +167,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. AREAS OF EXPERTISE (4 CLEAN CARDS) */}
+      {/* 4. VENTURES & LEADERSHIP (PRIORITY DIRECTLY AFTER ABOUT) */}
       <section className="section bg-soft">
-        <div className="container">
-          <div className="section-head-row">
-            <div className="section-head" style={{ marginBottom: 0 }}>
-              <span className="pill-tag">What I Do</span>
-              <h2 className="h2-section">Areas of Expertise</h2>
-              <p className="text-body">
-                Hands-on experience across business building, manufacturing operations, enterprise
-                technology, and ecosystem leadership.
-              </p>
-            </div>
-            <Link href="/expertise" className="btn btn-outline">
-              All 17 Capabilities <ArrowRight size={15} />
-            </Link>
-          </div>
-
-          <div className="grid-4">
-            {siteData.expertise.map((pillar, idx) => {
-              const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-              return (
-                <div key={pillar.category} className="card">
-                  <div className="icon-box">
-                    <Icon size={22} />
-                  </div>
-                  <h3 className="h3-card" style={{ marginBottom: '0.55rem' }}>
-                    {pillar.category}
-                  </h3>
-                  <p className="text-body" style={{ fontSize: '0.92rem' }}>
-                    {pillar.shortDesc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. VENTURES PORTFOLIO (2x2 CLEAN PHOTO CARDS) */}
-      <section className="section bg-white">
         <div className="container">
           <div className="section-head-row">
             <div className="section-head" style={{ marginBottom: 0 }}>
               <span className="pill-tag">Portfolio</span>
               <h2 className="h2-section">Ventures &amp; Leadership</h2>
               <p className="text-body">
-                Building resilient companies across manufacturing, software, applied AI, and youth
-                sports.
+                Four roles across manufacturing, technology, applied AI, and youth sports.
               </p>
             </div>
             <Link href="/ventures" className="btn btn-outline">
-              View All Ventures <ArrowRight size={15} />
+              Explore My Ventures <ArrowRight size={15} />
             </Link>
           </div>
 
@@ -275,7 +220,7 @@ export default function HomePage() {
                         color: 'var(--primary)',
                       }}
                     >
-                      Explore Details <ArrowRight size={15} />
+                      {v.ctaLabel} <ArrowRight size={15} />
                     </Link>
                   </div>
                 </div>
@@ -285,7 +230,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. SPEAKING & WORKSHOPS (WITH REAL MSME PHOTO) */}
+      {/* 5. AREAS OF EXPERTISE */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="section-head-row">
+            <div className="section-head" style={{ marginBottom: 0 }}>
+              <span className="pill-tag">Expertise</span>
+              <h2 className="h2-section">Areas of Expertise</h2>
+              <p className="text-body">
+                My experience covers manufacturing operations, financial planning, and the practical
+                use of technology in business.
+              </p>
+            </div>
+            <Link href="/expertise" className="btn btn-outline">
+              Explore My Expertise <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid-4">
+            {siteData.expertise.map((area, idx) => {
+              const Icon = EXPERTISE_ICONS[idx % EXPERTISE_ICONS.length];
+              return (
+                <div key={area.title} className="card">
+                  <div className="icon-box">
+                    <Icon size={22} />
+                  </div>
+                  <h3 className="h3-card" style={{ marginBottom: '0.55rem' }}>
+                    {area.title}
+                  </h3>
+                  <p className="text-body" style={{ fontSize: '0.92rem' }}>
+                    {area.summary}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SPEAKING & WORKSHOPS */}
       <section className="section bg-soft">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center', gap: 'clamp(2rem, 5vw, 4rem)' }}>
@@ -293,34 +276,49 @@ export default function HomePage() {
               <span className="pill-tag" style={{ alignSelf: 'flex-start' }}>
                 <Mic size={14} /> Speaking &amp; Workshops
               </span>
-              <h2 className="h2-section">Sharing Practical Knowledge with Founders &amp; Teams</h2>
-              <p className="text-body">{siteData.thoughtLeadership.intro}</p>
+              <h2 className="h2-section">Speaking &amp; Workshops</h2>
+              <p className="text-body">{siteData.speaking.homeBody}</p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.35rem' }}>
-                {siteData.thoughtLeadership.topics.slice(0, 4).map((t) => (
-                  <div
-                    key={t.title}
-                    style={{
-                      background: '#ffffff',
-                      border: '1px solid var(--border)',
-                      borderRadius: '12px',
-                      padding: '1rem 1.2rem',
-                    }}
-                  >
-                    <div style={{ fontWeight: 700, fontSize: '0.98rem', marginBottom: '0.2rem' }}>
-                      {t.title}
-                    </div>
-                    <div style={{ fontSize: '0.88rem', color: 'var(--text-body)' }}>{t.desc}</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '0.35rem' }}>
+                <div
+                  style={{
+                    background: '#ffffff',
+                    border: '1px solid var(--border)',
+                    borderRadius: '12px',
+                    padding: '1.1rem 1.25rem',
+                  }}
+                >
+                  <div style={{ fontWeight: 700, fontSize: '0.98rem', marginBottom: '0.25rem' }}>
+                    MSME Clinic under the RAMP initiative
                   </div>
-                ))}
+                  <div style={{ fontSize: '0.9rem', color: 'var(--text-body)' }}>
+                    A session on practical applications of AI for small businesses.
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: '#ffffff',
+                    border: '1px solid var(--border)',
+                    borderRadius: '12px',
+                    padding: '1.1rem 1.25rem',
+                  }}
+                >
+                  <div style={{ fontWeight: 700, fontSize: '0.98rem', marginBottom: '0.25rem' }}>
+                    Super SBI 2.0 Engagement Programme
+                  </div>
+                  <div style={{ fontSize: '0.9rem', color: 'var(--text-body)' }}>
+                    A session on digital presence, customer journeys, and business growth.
+                  </div>
+                </div>
               </div>
 
               <div className="btn-group" style={{ marginTop: '0.5rem' }}>
                 <Link href="/thought-leadership" className="btn btn-primary">
-                  View All Topics <ArrowRight size={15} />
+                  View Speaking Topics <ArrowRight size={15} />
                 </Link>
                 <Link href="/contact?type=Keynote%20Speaking" className="btn btn-outline">
-                  Invite to Speak
+                  Invite Me to Speak
                 </Link>
               </div>
             </div>
@@ -328,7 +326,7 @@ export default function HomePage() {
             <div className="photo-rounded" style={{ aspectRatio: '4 / 3.4' }}>
               <img
                 src={siteData.personal.speakingPhoto}
-                alt="Muneer KH speaking at MSME Clinic on Artificial Intelligence for MSMEs"
+                alt="Muneer KH speaking at the MSME Clinic under the RAMP initiative"
                 style={{ objectPosition: '58% 22%' }}
               />
             </div>
@@ -336,19 +334,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. REAL MOMENTS GALLERY PREVIEW */}
+      {/* 7. EVENTS & ENGAGEMENTS GALLERY PREVIEW */}
       <section className="section bg-white">
         <div className="container">
           <div className="section-head-row">
             <div className="section-head" style={{ marginBottom: 0 }}>
-              <span className="pill-tag">Moments &amp; Events</span>
-              <h2 className="h2-section">In Action Across India &amp; UAE</h2>
+              <span className="pill-tag">Gallery</span>
+              <h2 className="h2-section">Events &amp; Engagements</h2>
               <p className="text-body">
-                Highlights from MSME AI clinics, SBI workshops, KSUM, BNI, and GITEX GLOBAL Dubai.
+                Highlights from workshops, business events, and industry engagements in India and
+                the UAE.
               </p>
             </div>
             <Link href="/media" className="btn btn-outline">
-              Full Photo Gallery <ArrowRight size={15} />
+              View Gallery <ArrowRight size={15} />
             </Link>
           </div>
 
@@ -375,7 +374,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. SIMPLE CONTACT CTA BANNER */}
+      {/* 8. FINAL CONTACT SECTION */}
       <section className="section bg-navy">
         <div
           className="container"
@@ -388,17 +387,17 @@ export default function HomePage() {
             gap: '1.25rem',
           }}
         >
-          <span className="pill-tag pill-tag-dark">Let&rsquo;s Connect</span>
+          <span className="pill-tag pill-tag-dark">Contact</span>
           <h2 className="h2-section" style={{ color: '#ffffff' }}>
-            Have a Partnership, Speaking Event, or Project in Mind?
+            Discuss a Partnership or Book a Session
           </h2>
           <p style={{ color: '#cbd5e1', fontSize: '1.04rem', lineHeight: 1.7 }}>
-            Reach out directly for business collaborations, MSME &amp; AI workshops, keynote
-            sessions, or strategic advisory.
+            If you&rsquo;re planning a workshop, organising an event, or exploring a business
+            partnership, tell me a little about what you have in mind.
           </p>
           <div className="btn-group" style={{ justifyContent: 'center', marginTop: '0.5rem' }}>
             <Link href="/contact" className="btn btn-white">
-              Start a Conversation <ArrowRight size={16} />
+              Get in Touch <ArrowRight size={16} />
             </Link>
             <a
               href={siteData.socialLinks.whatsapp}
@@ -406,7 +405,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="btn btn-outline-white"
             >
-              <MessageCircle size={16} /> WhatsApp Direct
+              <MessageCircle size={16} /> Message on WhatsApp
             </a>
           </div>
         </div>
