@@ -1,11 +1,5 @@
 import mongoose, { Model, Schema } from 'mongoose';
 
-export type InquiryType =
-  | 'Business Partnership'
-  | 'Keynote Speaking'
-  | 'AI & Tech Advisory'
-  | 'Mentorship & General';
-
 export type InquiryStatus = 'new' | 'reviewed' | 'replied';
 
 export interface IInquiry {
@@ -13,8 +7,8 @@ export interface IInquiry {
   referenceId: string;
   name: string;
   email: string;
+  phone?: string;
   organization: string;
-  inquiryType: InquiryType;
   subject: string;
   message: string;
   status: InquiryStatus;
@@ -26,17 +20,8 @@ const InquirySchema = new Schema(
     referenceId: { type: String, required: true, unique: true, index: true },
     name: { type: String, required: true, trim: true, maxlength: 140 },
     email: { type: String, required: true, trim: true, lowercase: true, maxlength: 180 },
+    phone: { type: String, default: '', trim: true, maxlength: 40 },
     organization: { type: String, default: '', trim: true, maxlength: 180 },
-    inquiryType: {
-      type: String,
-      enum: [
-        'Business Partnership',
-        'Keynote Speaking',
-        'AI & Tech Advisory',
-        'Mentorship & General',
-      ],
-      default: 'Business Partnership',
-    },
     subject: { type: String, required: true, trim: true, maxlength: 220 },
     message: { type: String, required: true, trim: true, maxlength: 4000 },
     status: {

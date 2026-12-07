@@ -1,14 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToMongo } from '@/lib/mongodb';
 import { readLocalInquiries, writeLocalInquiry } from '@/lib/localStore';
-import { InquiryModel, type IInquiry, type InquiryType } from '@/models/Inquiry';
-
-const VALID_TYPES: InquiryType[] = [
-  'Business Partnership',
-  'Keynote Speaking',
-  'AI & Tech Advisory',
-  'Mentorship & General',
-];
+import { InquiryModel, type IInquiry } from '@/models/Inquiry';
 
 function generateRef(): string {
   const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
@@ -21,10 +14,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const name = String(body?.name ?? '').trim();
     const email = String(body?.email ?? '').trim().toLowerCase();
+    const phone = String(body?.phone ?? '').trim();
     const organization = String(body?.organization ?? '').trim();
-    const inquiryType: InquiryType = VALID_TYPES.includes(body?.inquiryType)
-      ? body.inquiryType
-      : 'Business Partnership';
     const subject = String(body?.subject ?? '').trim();
     const message = String(body?.message ?? '').trim();
 
@@ -43,8 +34,8 @@ export async function POST(req: NextRequest) {
         referenceId,
         name,
         email,
+        phone,
         organization,
-        inquiryType,
         subject,
         message,
         status: 'new',
@@ -59,8 +50,8 @@ export async function POST(req: NextRequest) {
             referenceId: doc.referenceId,
             name: doc.name,
             email: doc.email,
+            phone: doc.phone || '',
             organization: doc.organization,
-            inquiryType: doc.inquiryType,
             subject: doc.subject,
             message: doc.message,
             status: doc.status,
@@ -71,14 +62,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Graceful local JSON datastore when MONGODB_URI is not configured yet
     const localRecord: IInquiry = {
       _id: `loc_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
       referenceId,
       name,
       email,
+      phone,
       organization,
-      inquiryType,
       subject,
       message,
       status: 'new',
@@ -97,7 +87,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error('[POST /api/inquiries]', err);
     return NextResponse.json(
-      { error: 'Unable to save inquiry right now. Please try again.' },
+      { error: 'Unable to save enquiry right now. Please try again.' },
       { status: 500 }
     );
   }
@@ -131,6 +121,6 @@ export async function GET(req: NextRequest) {
     });
   } catch (err) {
     console.error('[GET /api/inquiries]', err);
-    return NextResponse.json({ error: 'Failed to load inquiries.' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to load enquiries.' }, { status: 500 });
   }
 }

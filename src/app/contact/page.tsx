@@ -4,54 +4,29 @@ import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
 import { siteData } from '@/data/siteData';
-import type { InquiryType } from '@/models/Inquiry';
-
-const ENQUIRY_OPTIONS: { value: InquiryType; label: string }[] = [
-  { value: 'Business Partnership', label: 'Business Partnerships' },
-  { value: 'Keynote Speaking', label: 'Speaking & Workshops' },
-  { value: 'AI & Tech Advisory', label: 'AI & Tech Advisory' },
-  { value: 'Mentorship & General', label: 'Mentorship & General' },
-];
-
-function resolveEnquiryType(raw: string | null): InquiryType | null {
-  if (!raw) return null;
-  const normalised = raw.trim().toLowerCase();
-  const match = ENQUIRY_OPTIONS.find(
-    (opt) =>
-      opt.value.toLowerCase() === normalised || opt.label.toLowerCase() === normalised
-  );
-  if (match) return match.value;
-  if (normalised.includes('speak') || normalised.includes('workshop')) return 'Keynote Speaking';
-  if (normalised.includes('partner')) return 'Business Partnership';
-  if (normalised.includes('ai') || normalised.includes('advisory')) return 'AI & Tech Advisory';
-  if (normalised.includes('mentor') || normalised.includes('general')) return 'Mentorship & General';
-  return null;
-}
 
 function ContactForm() {
   const searchParams = useSearchParams();
   const [form, setForm] = useState({
     name: '',
     email: '',
+    phone: '',
     organization: '',
-    inquiryType: 'Business Partnership' as InquiryType,
     subject: '',
     message: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const [receipt, setReceipt] = useState<{ referenceId: string; storage: string; subject: string } | null>(
-    null
-  );
+  const [receipt, setReceipt] = useState<{ referenceId: string; subject: string } | null>(null);
 
   useEffect(() => {
     const subj = searchParams.get('subject');
-    const resolved = resolveEnquiryType(searchParams.get('type'));
-    setForm((prev) => ({
-      ...prev,
-      subject: subj || prev.subject,
-      inquiryType: resolved || prev.inquiryType,
-    }));
+    const type = searchParams.get('type');
+    if (subj) {
+      setForm((prev) => ({ ...prev, subject: subj }));
+    } else if (type && type.toLowerCase().includes('speak')) {
+      setForm((prev) => ({ ...prev, subject: prev.subject || 'Speaking & Workshop Invitation' }));
+    }
   }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -75,14 +50,13 @@ function ContactForm() {
       } else {
         setReceipt({
           referenceId: data.inquiry.referenceId,
-          storage: data.storage,
           subject: data.inquiry.subject,
         });
         setForm({
           name: '',
           email: '',
+          phone: '',
           organization: '',
-          inquiryType: 'Business Partnership',
           subject: '',
           message: '',
         });
@@ -105,7 +79,7 @@ function ContactForm() {
           Thank you for getting in touch
         </h3>
         <p className="text-body" style={{ marginBottom: '1.5rem' }}>
-          Your message regarding <strong>{receipt.subject}</strong> has been recorded. I will review
+          Your message regarding <strong>{receipt.subject}</strong> has been saved. I will review
           the details and respond soon.
         </p>
         <div className="btn-group">
@@ -120,33 +94,6 @@ function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="card" style={{ padding: '2rem' }} noValidate>
       <div className="form-grid">
-        <div className="form-span-2">
-          <label className="field-label">Enquiry Type</label>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
-            {ENQUIRY_OPTIONS.map((opt) => {
-              const active = form.inquiryType === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setForm((p) => ({ ...p, inquiryType: opt.value }))}
-                  style={{
-                    padding: '0.55rem 1rem',
-                    borderRadius: '999px',
-                    fontSize: '0.84rem',
-                    fontWeight: 600,
-                    border: `1px solid ${active ? 'var(--primary)' : 'var(--border-strong)'}`,
-                    background: active ? 'var(--primary)' : '#ffffff',
-                    color: active ? '#ffffff' : 'var(--text-body)',
-                  }}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         <div>
           <label htmlFor="name" className="field-label">Full Name *</label>
           <input
@@ -173,7 +120,19 @@ function ContactForm() {
           />
         </div>
 
-        <div className="form-span-2">
+        <div>
+          <label htmlFor="phone" className="field-label">Phone / WhatsApp</label>
+          <input
+            id="phone"
+            type="tel"
+            className="field-input"
+            placeholder="Optional"
+            value={form.phone}
+            onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
+          />
+        </div>
+
+        <div>
           <label htmlFor="org" className="field-label">Organisation / Company</label>
           <input
             id="org"
