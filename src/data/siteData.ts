@@ -319,6 +319,66 @@ export const siteData = {
       objectPosition: 'center 22%',
     },
     {
+      id: 'msme-clinic-panel',
+      src: '/photos/gp-msme-panel.jpg',
+      title: 'MSME Clinic (RAMP Initiative)',
+      category: 'Speaking',
+      location: 'Kerala, India',
+      description:
+        'Muneer KH with fellow organisers at the MSME Clinic under the RAMP initiative.',
+      objectPosition: 'center 22%',
+    },
+    {
+      id: 'campus-cohort',
+      src: '/photos/gp-campus-cohort.jpg',
+      title: 'Workshop & Training Cohort',
+      category: 'Speaking',
+      location: 'India',
+      description:
+        'Muneer KH with participants following a training and mentorship session.',
+      objectPosition: 'center 35%',
+    },
+    {
+      id: 'nvig-visit',
+      src: '/photos/gp-nvig-visit.jpg',
+      title: 'NVIG IT Solutions Office Visit',
+      category: 'Business',
+      location: 'Bengaluru, India',
+      description:
+        'Muneer KH with the team at NVIG IT Solutions.',
+      objectPosition: 'center 22%',
+    },
+    {
+      id: 'boardroom-session',
+      src: '/photos/gp-boardroom.jpg',
+      title: 'Executive Strategy Session',
+      category: 'Business',
+      location: 'Office',
+      description:
+        'Muneer KH during a business planning and operations meeting.',
+      objectPosition: 'center 25%',
+    },
+    {
+      id: 'one-bkc-mumbai',
+      src: '/photos/gp-one-bkc.jpg',
+      title: 'One BKC Business Visit',
+      category: 'Business',
+      location: 'Mumbai, India',
+      description:
+        'Muneer KH with associates at One BKC in Mumbai.',
+      objectPosition: 'center 22%',
+    },
+    {
+      id: 'workstation-session',
+      src: '/photos/gp-workstation.jpg',
+      title: 'Operations & Planning',
+      category: 'Business',
+      location: 'Office',
+      description:
+        'Muneer KH working on business operations and technology reviews.',
+      objectPosition: 'center 20%',
+    },
+    {
       id: 'gitex-floor',
       src: '/photos/gitex.jpg',
       title: 'GITEX GLOBAL 2025 Exhibition Floor',
