@@ -85,7 +85,7 @@ export const siteData = {
     { value: '4+', label: 'Active Ventures' },
     { value: '10+', label: 'Years Leadership' },
     { value: '17+', label: 'Core Capabilities' },
-    { value: 'IN & UAE', label: 'Operating Footprint' },
+    { value: 'Global', label: 'Business Network' },
   ],
 
   trustBadges: [
